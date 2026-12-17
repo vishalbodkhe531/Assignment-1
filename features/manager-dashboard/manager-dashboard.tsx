@@ -27,7 +27,6 @@ export function ManagerDashboard({ team, reviews, initialReviewMonth }: { team: 
   const formRef = useRef<HTMLFormElement>(null);
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState(team[0]?.id ?? "");
-  const [reviewMonth, setReviewMonth] = useState(initialReviewMonth);
   const [comment, setComment] = useState("");
   const [message, setMessage] = useState<{ tone: "success" | "error"; text: string } | null>(null);
   const [isSaving, startSaving] = useTransition();
@@ -125,7 +124,7 @@ export function ManagerDashboard({ team, reviews, initialReviewMonth }: { team: 
                 <p className="text-sm font-semibold text-indigo-700">Monthly check-in</p>
                 <h1 className="mt-1 text-3xl font-semibold tracking-tight">Review {selected.full_name}</h1>
               </div>
-              <label className="text-sm font-semibold">Month<input className="ml-2 rounded-lg border px-2 py-1 text-sm" name="reviewMonth" type="month" value={reviewMonth} onChange={(event) => setReviewMonth(event.target.value)} required /></label>
+              <label className="text-sm font-semibold">Month<input className="ml-2 rounded-lg border px-2 py-1 text-sm" name="reviewMonth" type="month" defaultValue={initialReviewMonth} required /></label>
             </div>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
