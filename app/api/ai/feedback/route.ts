@@ -25,7 +25,7 @@ export async function POST(request: Request) {
   if (!key) return NextResponse.json({ error: "AI drafting is not configured yet." }, { status: 503 });
 
   try {
-    const model = process.env.GEMINI_MODEL ?? "gemini-2.5-flash";
+    const model = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
     const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: buildFeedbackPrompt(parsed.data) }] }], generationConfig: { temperature: 0.35, maxOutputTokens: 220 } }) });
     if (!response.ok) return NextResponse.json({ error: "AI drafting is temporarily unavailable. You can still write feedback manually." }, { status: 502 });
     return NextResponse.json({ draft: extractGeminiText(await response.json()) });

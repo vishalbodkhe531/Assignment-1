@@ -11,6 +11,7 @@ npm install
 npm run db:apply
 npm run db:seed
 npm run db:verify-rls
+npm run ai:verify
 npm run dev
 ```
 

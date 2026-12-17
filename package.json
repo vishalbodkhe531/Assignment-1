@@ -12,6 +12,7 @@
     "db:apply": "prisma db execute --file prisma/migrations/202612170001_initial_schema/migration.sql",
     "db:validate": "prisma validate",
     "db:verify-rls": "tsx scripts/verify-rls.ts",
+    "ai:verify": "tsx scripts/verify-gemini.ts",
     "db:seed": "prisma db seed"
   },
   "dependencies": {
