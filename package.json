@@ -9,6 +9,9 @@
     "lint": "eslint",
     "test": "vitest run",
     "db:generate": "prisma generate",
+    "db:apply": "prisma db execute --file prisma/migrations/202612170001_initial_schema/migration.sql",
+    "db:validate": "prisma validate",
+    "db:verify-rls": "tsx scripts/verify-rls.ts",
     "db:seed": "prisma db seed"
   },
   "dependencies": {

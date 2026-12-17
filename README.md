@@ -4,14 +4,16 @@ A Next.js, Supabase, Prisma, and Gemini prototype for monthly team performance c
 
 ## Setup
 
-Copy `.env.example` to `.env.local`, create a Supabase project, apply the SQL migration from `prisma/migrations`, then run:
+Create a local `.env` file (it is deliberately ignored by Git), add your Supabase and Gemini values, create a Supabase project, then run:
 
 ```bash
 npm install
+npm run db:apply
 npm run db:seed
+npm run db:verify-rls
 npm run dev
 ```
 
-Run `npm run lint`, `npm test`, and `npm run build` before deployment. Deploy on Vercel and configure every `.env.example` value in Project Settings; never expose `SUPABASE_SERVICE_ROLE_KEY`, `DATABASE_URL`, or `GEMINI_API_KEY` to the browser.
+`DATABASE_URL` must be the Supabase **Session pooler** URL. `npm run db:apply` is safe to rerun and refreshes Supabase's schema cache. Run `npm run lint`, `npm test`, and `npm run build` before deployment. Deploy on Vercel and configure the same values from your local `.env` in Project Settings; never expose `SUPABASE_SERVICE_ROLE_KEY`, `DATABASE_URL`, or `GEMINI_API_KEY` to the browser.
 
 See [technical overview](docs/technical-overview.md) for the architecture, RBAC policies, test credentials, AI rationale, and deployment checklist.

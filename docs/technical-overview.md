@@ -10,8 +10,8 @@ Crystal People is a Next.js 16 internal tool for monthly performance check-ins. 
 
 ## Running it
 
-1. Create a Supabase project; copy `.env.example` to `.env.local` and set the URL, publishable key, database URL, and service-role key.
-2. Apply `prisma/migrations/202612170001_initial_schema/migration.sql` in Supabase SQL Editor, then run `npm run db:seed`.
+1. Create a local `.env` file (never commit it) and set the Supabase URL, publishable key, Session pooler `DATABASE_URL`, service-role key, Gemini key, and model.
+2. Run `npm run db:apply`, then `npm run db:seed`. The migration creates the tables, enables RLS, updates policies, and refreshes Supabase's schema cache. Run `npm run db:verify-rls` to check the seeded manager/employee isolation rules.
 3. Add a Gemini Developer API key and an available free-tier text model to `GEMINI_API_KEY` and `GEMINI_MODEL`.
 4. Run `npm run dev`. Demo manager: `manager@crystal.demo`; password: `CrystalDemo2026!`. Employees use `employee01@crystal.demo` through `employee20@crystal.demo` with the same password.
 
