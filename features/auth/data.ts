@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { isEmployee, isManager } from "./authorization";
 import { AuthorizationError, type Profile } from "./types";
 
 export const getCurrentProfile = cache(async (): Promise<Profile | null> => {
@@ -20,6 +21,12 @@ export async function requireProfile() {
 
 export async function requireManager() {
   const profile = await requireProfile();
-  if (profile.role !== "MANAGER") throw new AuthorizationError();
+  if (!isManager(profile.role)) throw new AuthorizationError();
+  return profile;
+}
+
+export async function requireEmployee() {
+  const profile = await requireProfile();
+  if (!isEmployee(profile.role)) throw new AuthorizationError();
   return profile;
 }

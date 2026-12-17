@@ -2,12 +2,13 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { Brand } from "@/components/brand";
+import { LogoutButton } from "@/features/auth/components/logout-button";
 import { getCurrentProfile } from "@/features/auth/data";
 import { getEmployeeReviews } from "@/features/reviews/data";
 import { EmployeeDashboard } from "@/features/employee-dashboard/employee-dashboard";
 
 export default function EmployeePage() {
-  return <main className="mx-auto max-w-5xl p-5 sm:p-8"><Brand /><Suspense fallback={<EmployeeDashboardFallback />}><EmployeeWorkspace /></Suspense></main>;
+  return <main className="mx-auto max-w-5xl p-5 sm:p-8"><header className="flex items-center justify-between gap-4"><Brand /><LogoutButton /></header><Suspense fallback={<EmployeeDashboardFallback />}><EmployeeWorkspace /></Suspense></main>;
 }
 
 async function EmployeeWorkspace() {

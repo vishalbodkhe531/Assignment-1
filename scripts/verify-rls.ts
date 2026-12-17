@@ -11,8 +11,11 @@ if (!url || !publishableKey) {
   throw new Error("NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY are required.");
 }
 
+const supabaseUrl = url;
+const supabasePublishableKey = publishableKey;
+
 async function verifyRls() {
-  const manager = createClient(url, publishableKey);
+  const manager = createClient(supabaseUrl, supabasePublishableKey);
   const managerLogin = await manager.auth.signInWithPassword({ email: "manager@crystal.demo", password });
   if (managerLogin.error || !managerLogin.data.user) throw managerLogin.error ?? new Error("Manager login failed.");
 
@@ -25,7 +28,7 @@ async function verifyRls() {
     throw teamError ?? new Error("Manager could not read all 20 direct reports.");
   }
 
-  const employee = createClient(url, publishableKey);
+  const employee = createClient(supabaseUrl, supabasePublishableKey);
   const employeeLogin = await employee.auth.signInWithPassword({ email: "employee01@crystal.demo", password });
   if (employeeLogin.error) throw employeeLogin.error;
 
