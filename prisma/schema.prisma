@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  MANAGER
+  EMPLOYEE
+}
+
+model Profile {
+  id               String          @id @db.Uuid
+  email            String          @unique
+  fullName         String          @map("full_name")
+  role             Role            @default(EMPLOYEE)
+  managerId        String?         @map("manager_id") @db.Uuid
+  manager          Profile?        @relation("DirectReports", fields: [managerId], references: [id])
+  directReports    Profile[]       @relation("DirectReports")
+  receivedReviews  MonthlyReview[] @relation("EmployeeReviews")
+  submittedReviews MonthlyReview[] @relation("ManagerReviews")
+  createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+  @@map("profiles")
+}
+
+model MonthlyReview {
+  id            String   @id @default(uuid()) @db.Uuid
+  employeeId    String   @map("employee_id") @db.Uuid
+  managerId     String   @map("manager_id") @db.Uuid
+  reviewMonth   DateTime @map("review_month") @db.Date
+  outputQuality Int      @map("output_quality")
+  attendance    Int
+  teamwork      Int
+  comment       String
+  employee      Profile  @relation("EmployeeReviews", fields: [employeeId], references: [id], onDelete: Cascade)
+  manager       Profile  @relation("ManagerReviews", fields: [managerId], references: [id])
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  @@unique([employeeId, reviewMonth])
+  @@index([employeeId, reviewMonth(sort: Desc)])
+  @@index([managerId])
+  @@map("monthly_reviews")
+}
